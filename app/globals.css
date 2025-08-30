@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
+/* Base color system */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0b10;
+  --foreground: #e8e8ef;
 }
 
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+}
+
+/* Tailwind v4 theme tokens */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: color-mix(in oklab, var(--foreground) 60%, transparent);
+  --color-border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --color-card: color-mix(in oklab, var(--foreground) 3%, var(--background));
+
+  /* Brand palette */
+  --color-brand: #7c3aed; /* violet-600 */
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-accent: #22d3ee; /* cyan-400 */
+
+  /* Shadows and radii */
+  --shadow-soft: 0 10px 30px -12px color-mix(in oklab, var(--color-brand) 35%, transparent);
+  --shadow-elevated: 0 20px 60px -24px color-mix(in oklab, var(--color-brand) 45%, transparent);
+  --radius-card: 16px;
+
+  /* Fonts from next/font vars */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
+/* Page base */
+html, body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Subtle grid background utility */
+.dot-grid {
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 10%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% -10%, #000, transparent);
+}
+
+/* Glow utilities for premium feel */
+.glow {
+  box-shadow: 0 0 0 1px var(--color-border), var(--shadow-soft);
+}
+
+.glow-strong {
+  box-shadow: 0 0 0 1px var(--color-border), var(--shadow-elevated);
+}
+
+/* Keyframes + minimal animation utilities */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+.animate-fade-in { animation: fade-in 700ms cubic-bezier(.22,1,.36,1) both; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+/* Balanced typography defaults */
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Better focus styles */
+:where(button, a, input, select, textarea) {
+  outline: none;
+}
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--color-brand) 60%, transparent);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* Smooth scroll for anchor CTAs */
+html { scroll-behavior: smooth; }
